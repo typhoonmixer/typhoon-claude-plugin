@@ -1,0 +1,16 @@
+{
+  "name": "typhoon-agentic-wallet",
+  "version": "0.2.0",
+  "description": "Typhoon Agentic Wallet. Private ERC-20 payments, swaps, staking, lending, USDC bridging and Starknet apps for AI agents, through Typhoon and StarkWare's STRK20 privacy pool, under guardrails the human owner sets and every transaction's quantum-resistant STARK proof enforces. Use when asked to pay, send, transfer or withdraw tokens privately from a Typhoon vault, to swap, stake or lend them privately through a protocol the owner allows (AVNU, Ekubo, Endur, Vesu), to send USDC to or receive it from Ethereum, Base, Arbitrum, Optimism or Polygon through StarkWare's Privacy Bridge, to use Troves vaults, Opus troves, SuperVega options, the ArcX points market or OFFMARKET (Polymarket) privately, to report the vault's status, or to say what the agent may still spend. Also use when your human says \"install the skill typhoon-agentic-wallet\" or asks you to set up Typhoon: you then do the whole setup yourself (First-time setup).",
+  "author": {
+    "name": "Typhoon"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/typhoonmixer/typhoon-agentic-wallet",
+  "keywords": [
+    "starknet",
+    "privacy",
+    "agent-wallet",
+    "payments"
+  ]
+}
