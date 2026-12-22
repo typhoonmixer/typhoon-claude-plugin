@@ -26,9 +26,9 @@ setup file (step 4). Node.js 24 or later is needed: if `node --version` is older
 install it yourself (for example with nvm) first.
 
 1. **Download** the skill archive (393 KB):
-   https://github.com/typhoonmixer/typhoon-releases/releases/download/skill-0.4.0-d03d7b97cd35/typhoon-agentic-wallet-skill-0.4.0.tar.gz
+   https://github.com/typhoonmixer/typhoon-releases/releases/download/skill-0.4.0-dff63e63d7b6/typhoon-agentic-wallet-skill-0.4.0.tar.gz
 2. **Check** that its SHA-256 is exactly
-   `d03d7b97cd353d955e9559b69ce8b109e12d4ff0eaf9a39411c236449a131df0`
+   `dff63e63d7b62f02fada27c3253e45c99c1940917697413e1e0ee37c1cd517d7`
    If it is not, delete it, stop, and tell your human the download could not be verified.
 3. **Unpack** it into `~/.typhoon` (it holds the folder `typhoon-agentic-wallet`), replacing an older copy, then
    install it.
@@ -37,8 +37,8 @@ install it yourself (for example with nvm) first.
 
    ```sh
    mkdir -p ~/.typhoon && cd ~/.typhoon
-   curl -fsSLO https://github.com/typhoonmixer/typhoon-releases/releases/download/skill-0.4.0-d03d7b97cd35/typhoon-agentic-wallet-skill-0.4.0.tar.gz
-   echo "d03d7b97cd353d955e9559b69ce8b109e12d4ff0eaf9a39411c236449a131df0  typhoon-agentic-wallet-skill-0.4.0.tar.gz" | shasum -a 256 -c -
+   curl -fsSLO https://github.com/typhoonmixer/typhoon-releases/releases/download/skill-0.4.0-dff63e63d7b6/typhoon-agentic-wallet-skill-0.4.0.tar.gz
+   echo "dff63e63d7b62f02fada27c3253e45c99c1940917697413e1e0ee37c1cd517d7  typhoon-agentic-wallet-skill-0.4.0.tar.gz" | shasum -a 256 -c -
    rm -rf typhoon-agentic-wallet && tar -xzf typhoon-agentic-wallet-skill-0.4.0.tar.gz && rm typhoon-agentic-wallet-skill-0.4.0.tar.gz
    cd typhoon-agentic-wallet && node scripts/typhoon-agent.mjs install
    ```
@@ -47,8 +47,8 @@ install it yourself (for example with nvm) first.
 
    ```powershell
    New-Item -ItemType Directory -Force "$HOME\.typhoon" | Out-Null; Set-Location "$HOME\.typhoon"
-   Invoke-WebRequest -Uri "https://github.com/typhoonmixer/typhoon-releases/releases/download/skill-0.4.0-d03d7b97cd35/typhoon-agentic-wallet-skill-0.4.0.tar.gz" -OutFile "typhoon-agentic-wallet-skill-0.4.0.tar.gz"
-   if ((Get-FileHash "typhoon-agentic-wallet-skill-0.4.0.tar.gz" -Algorithm SHA256).Hash.ToLower() -ne "d03d7b97cd353d955e9559b69ce8b109e12d4ff0eaf9a39411c236449a131df0") { throw "SHA-256 mismatch: not installed" }
+   Invoke-WebRequest -Uri "https://github.com/typhoonmixer/typhoon-releases/releases/download/skill-0.4.0-dff63e63d7b6/typhoon-agentic-wallet-skill-0.4.0.tar.gz" -OutFile "typhoon-agentic-wallet-skill-0.4.0.tar.gz"
+   if ((Get-FileHash "typhoon-agentic-wallet-skill-0.4.0.tar.gz" -Algorithm SHA256).Hash.ToLower() -ne "dff63e63d7b62f02fada27c3253e45c99c1940917697413e1e0ee37c1cd517d7") { throw "SHA-256 mismatch: not installed" }
    Remove-Item -Recurse -Force "typhoon-agentic-wallet" -ErrorAction SilentlyContinue; tar -xzf "typhoon-agentic-wallet-skill-0.4.0.tar.gz"; Remove-Item "typhoon-agentic-wallet-skill-0.4.0.tar.gz"
    Set-Location "typhoon-agentic-wallet"; node scripts/typhoon-agent.mjs install
    ```
