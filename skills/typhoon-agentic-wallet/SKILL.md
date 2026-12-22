@@ -1,6 +1,6 @@
 ---
 name: typhoon-agentic-wallet
-description: "Typhoon Agentic Wallet. Private ERC-20 payments, swaps, staking, lending, USDC bridging and Starknet apps for AI agents, through Typhoon and StarkWare's STRK20 privacy pool, under guardrails the human owner sets and every transaction's quantum-resistant STARK proof enforces. Use when asked to pay, send, transfer or withdraw tokens privately from a Typhoon vault, to swap, stake or lend them privately through a protocol the owner allows (AVNU, Ekubo, Endur, Vesu), to send USDC to or receive it from Ethereum, Base, Arbitrum, Optimism or Polygon through StarkWare's Privacy Bridge, to use Troves vaults, Opus troves, SuperVega options, the ArcX points market or OFFMARKET (Polymarket) privately, to report the vault's status, or to say what the agent may still spend. Also use when your human says \"install the skill typhoon-agentic-wallet\" or asks you to set up Typhoon: you then do the whole setup yourself (First-time setup)."
+description: "Typhoon Agentic Wallet. Private ERC-20 payments, swaps, staking, lending, USDC bridging and Starknet apps for AI agents, through Typhoon and StarkWare's STRK20 privacy pool, under guardrails the human owner sets and every transaction's quantum-resistant STARK proof enforces. Use when asked to pay, send, transfer or withdraw tokens privately from a Typhoon vault, to swap, stake or lend them privately through a protocol the owner allows (AVNU, Ekubo, Endur, Vesu), to send USDC to or receive it from Ethereum, Base, Arbitrum, Optimism or Polygon through StarkWare's Privacy Bridge, to use Troves vaults, Opus troves, SuperVega options, the ArcX points market or OFFMARKET (Polymarket) privately, to buy things in the real world with the vault's USDC (one-time Visa cards, gift cards, Venmo, PayPal and bank payments through Laso, bridged to Base), to report the vault's status, or to say what the agent may still spend. Also use when your human says \"install the skill typhoon-agentic-wallet\" or asks you to set up Typhoon: you then do the whole setup yourself (First-time setup)."
 ---
 
 # Typhoon Agentic Wallet
@@ -25,10 +25,10 @@ Your human only asked you to install this. Do every step yourself; ask your huma
 setup file (step 4). Node.js 24 or later is needed: if `node --version` is older or missing,
 install it yourself (for example with nvm) first.
 
-1. **Download** the skill archive (314 KB):
-   https://github.com/typhoonmixer/typhoon-releases/releases/download/skill-0.2.0-750ea761d843/typhoon-agentic-wallet-skill-0.2.0.tar.gz
+1. **Download** the skill archive (381 KB):
+   https://github.com/typhoonmixer/typhoon-releases/releases/download/skill-0.4.0-5b6219947836/typhoon-agentic-wallet-skill-0.4.0.tar.gz
 2. **Check** that its SHA-256 is exactly
-   `750ea761d8432e5eef5166f9f547248852790a22d892a223f403ee39e5202b0a`
+   `5b62199478369d029b3f5493074cf2c110bd2326d2bfb530e82c0cfc8c18d9a8`
    If it is not, delete it, stop, and tell your human the download could not be verified.
 3. **Unpack** it into `~/.typhoon` (it holds the folder `typhoon-agentic-wallet`), replacing an older copy, then
    install it.
@@ -37,9 +37,9 @@ install it yourself (for example with nvm) first.
 
    ```sh
    mkdir -p ~/.typhoon && cd ~/.typhoon
-   curl -fsSLO https://github.com/typhoonmixer/typhoon-releases/releases/download/skill-0.2.0-750ea761d843/typhoon-agentic-wallet-skill-0.2.0.tar.gz
-   echo "750ea761d8432e5eef5166f9f547248852790a22d892a223f403ee39e5202b0a  typhoon-agentic-wallet-skill-0.2.0.tar.gz" | shasum -a 256 -c -
-   rm -rf typhoon-agentic-wallet && tar -xzf typhoon-agentic-wallet-skill-0.2.0.tar.gz && rm typhoon-agentic-wallet-skill-0.2.0.tar.gz
+   curl -fsSLO https://github.com/typhoonmixer/typhoon-releases/releases/download/skill-0.4.0-5b6219947836/typhoon-agentic-wallet-skill-0.4.0.tar.gz
+   echo "5b62199478369d029b3f5493074cf2c110bd2326d2bfb530e82c0cfc8c18d9a8  typhoon-agentic-wallet-skill-0.4.0.tar.gz" | shasum -a 256 -c -
+   rm -rf typhoon-agentic-wallet && tar -xzf typhoon-agentic-wallet-skill-0.4.0.tar.gz && rm typhoon-agentic-wallet-skill-0.4.0.tar.gz
    cd typhoon-agentic-wallet && node scripts/typhoon-agent.mjs install
    ```
 
@@ -47,9 +47,9 @@ install it yourself (for example with nvm) first.
 
    ```powershell
    New-Item -ItemType Directory -Force "$HOME\.typhoon" | Out-Null; Set-Location "$HOME\.typhoon"
-   Invoke-WebRequest -Uri "https://github.com/typhoonmixer/typhoon-releases/releases/download/skill-0.2.0-750ea761d843/typhoon-agentic-wallet-skill-0.2.0.tar.gz" -OutFile "typhoon-agentic-wallet-skill-0.2.0.tar.gz"
-   if ((Get-FileHash "typhoon-agentic-wallet-skill-0.2.0.tar.gz" -Algorithm SHA256).Hash.ToLower() -ne "750ea761d8432e5eef5166f9f547248852790a22d892a223f403ee39e5202b0a") { throw "SHA-256 mismatch: not installed" }
-   Remove-Item -Recurse -Force "typhoon-agentic-wallet" -ErrorAction SilentlyContinue; tar -xzf "typhoon-agentic-wallet-skill-0.2.0.tar.gz"; Remove-Item "typhoon-agentic-wallet-skill-0.2.0.tar.gz"
+   Invoke-WebRequest -Uri "https://github.com/typhoonmixer/typhoon-releases/releases/download/skill-0.4.0-5b6219947836/typhoon-agentic-wallet-skill-0.4.0.tar.gz" -OutFile "typhoon-agentic-wallet-skill-0.4.0.tar.gz"
+   if ((Get-FileHash "typhoon-agentic-wallet-skill-0.4.0.tar.gz" -Algorithm SHA256).Hash.ToLower() -ne "5b62199478369d029b3f5493074cf2c110bd2326d2bfb530e82c0cfc8c18d9a8") { throw "SHA-256 mismatch: not installed" }
+   Remove-Item -Recurse -Force "typhoon-agentic-wallet" -ErrorAction SilentlyContinue; tar -xzf "typhoon-agentic-wallet-skill-0.4.0.tar.gz"; Remove-Item "typhoon-agentic-wallet-skill-0.4.0.tar.gz"
    Set-Location "typhoon-agentic-wallet"; node scripts/typhoon-agent.mjs install
    ```
 
