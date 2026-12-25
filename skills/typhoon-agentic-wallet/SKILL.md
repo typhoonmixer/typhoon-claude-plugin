@@ -25,10 +25,10 @@ Your human only asked you to install this. Do every step yourself; ask your huma
 setup file (step 4). Node.js 24 or later is needed: if `node --version` is older or missing,
 install it yourself (for example with nvm) first.
 
-1. **Download** the skill archive (396 KB):
-   https://github.com/typhoonmixer/typhoon-releases/releases/download/skill-0.4.0-2587ed810889/typhoon-agentic-wallet-skill-0.4.0.tar.gz
+1. **Download** the skill archive (411 KB):
+   https://github.com/typhoonmixer/typhoon-releases/releases/download/skill-0.4.3-a0c2c1b0189f/typhoon-agentic-wallet-skill-0.4.3.tar.gz
 2. **Check** that its SHA-256 is exactly
-   `2587ed810889245e25f44b37f36949d1f8b86b76ebb91399e208ff36576e4f2d`
+   `a0c2c1b0189f964aded521a709d389a48a6ff720441fb095ec7ad65bde12fd31`
    If it is not, delete it, stop, and tell your human the download could not be verified.
 3. **Unpack** it into `~/.typhoon` (it holds the folder `typhoon-agentic-wallet`), replacing an older copy, then
    install it.
@@ -37,9 +37,9 @@ install it yourself (for example with nvm) first.
 
    ```sh
    mkdir -p ~/.typhoon && cd ~/.typhoon
-   curl -fsSLO https://github.com/typhoonmixer/typhoon-releases/releases/download/skill-0.4.0-2587ed810889/typhoon-agentic-wallet-skill-0.4.0.tar.gz
-   echo "2587ed810889245e25f44b37f36949d1f8b86b76ebb91399e208ff36576e4f2d  typhoon-agentic-wallet-skill-0.4.0.tar.gz" | shasum -a 256 -c -
-   rm -rf typhoon-agentic-wallet && tar -xzf typhoon-agentic-wallet-skill-0.4.0.tar.gz && rm typhoon-agentic-wallet-skill-0.4.0.tar.gz
+   curl -fsSLO https://github.com/typhoonmixer/typhoon-releases/releases/download/skill-0.4.3-a0c2c1b0189f/typhoon-agentic-wallet-skill-0.4.3.tar.gz
+   echo "a0c2c1b0189f964aded521a709d389a48a6ff720441fb095ec7ad65bde12fd31  typhoon-agentic-wallet-skill-0.4.3.tar.gz" | shasum -a 256 -c -
+   rm -rf typhoon-agentic-wallet && tar -xzf typhoon-agentic-wallet-skill-0.4.3.tar.gz && rm typhoon-agentic-wallet-skill-0.4.3.tar.gz
    cd typhoon-agentic-wallet && node scripts/typhoon-agent.mjs install
    ```
 
@@ -47,9 +47,9 @@ install it yourself (for example with nvm) first.
 
    ```powershell
    New-Item -ItemType Directory -Force "$HOME\.typhoon" | Out-Null; Set-Location "$HOME\.typhoon"
-   Invoke-WebRequest -Uri "https://github.com/typhoonmixer/typhoon-releases/releases/download/skill-0.4.0-2587ed810889/typhoon-agentic-wallet-skill-0.4.0.tar.gz" -OutFile "typhoon-agentic-wallet-skill-0.4.0.tar.gz"
-   if ((Get-FileHash "typhoon-agentic-wallet-skill-0.4.0.tar.gz" -Algorithm SHA256).Hash.ToLower() -ne "2587ed810889245e25f44b37f36949d1f8b86b76ebb91399e208ff36576e4f2d") { throw "SHA-256 mismatch: not installed" }
-   Remove-Item -Recurse -Force "typhoon-agentic-wallet" -ErrorAction SilentlyContinue; tar -xzf "typhoon-agentic-wallet-skill-0.4.0.tar.gz"; Remove-Item "typhoon-agentic-wallet-skill-0.4.0.tar.gz"
+   Invoke-WebRequest -Uri "https://github.com/typhoonmixer/typhoon-releases/releases/download/skill-0.4.3-a0c2c1b0189f/typhoon-agentic-wallet-skill-0.4.3.tar.gz" -OutFile "typhoon-agentic-wallet-skill-0.4.3.tar.gz"
+   if ((Get-FileHash "typhoon-agentic-wallet-skill-0.4.3.tar.gz" -Algorithm SHA256).Hash.ToLower() -ne "a0c2c1b0189f964aded521a709d389a48a6ff720441fb095ec7ad65bde12fd31") { throw "SHA-256 mismatch: not installed" }
+   Remove-Item -Recurse -Force "typhoon-agentic-wallet" -ErrorAction SilentlyContinue; tar -xzf "typhoon-agentic-wallet-skill-0.4.3.tar.gz"; Remove-Item "typhoon-agentic-wallet-skill-0.4.3.tar.gz"
    Set-Location "typhoon-agentic-wallet"; node scripts/typhoon-agent.mjs install
    ```
 
@@ -65,7 +65,9 @@ install it yourself (for example with nvm) first.
 - Your transactions go to Typhoon's paymaster, which sends them and pays their gas; vault reads
   go to a Starknet JSON-RPC node (the setup file names both).
 - The agent's keys come from the setup file your human downloads from the Typhoon app; they stay on
-  this machine. Payments are proven locally, so the vault's viewing key never leaves it.
+  this machine, except the vault's viewing key: a private transfer to an address already in the
+  STRK20 pool is proven locally, and every other transaction is sent, with that key, to Typhoon's
+  paymaster, which has it proven by the Starknet Foundation's prover through Starkscan.
 
 ## Updating
 
